@@ -1,0 +1,699 @@
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>D1</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css?family=Exo:400,700');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Exo', sans-serif;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fafafa;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .area {
+      background: #fafafa;
+      background: -webkit-linear-gradient(to left,  #C9B194,  #C9B194);
+      width: 100%;
+      height: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .circles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .circles li {
+      position: absolute;
+      display: block;
+      list-style: none;
+      background: #C9B194;
+      animation: animate 25s linear infinite;
+      bottom: -150px;
+      border-radius: 0;
+    }
+
+    .circles li:nth-child(1) {
+      left: 25%;
+      width: 80px;
+      height: 80px;
+      animation-delay: 0s;
+    }
+
+    .circles li:nth-child(2) {
+      left: 10%;
+      width: 20px;
+      height: 20px;
+      animation-delay: 2s;
+      animation-duration: 12s;
+    }
+
+    .circles li:nth-child(3) {
+      left: 70%;
+      width: 20px;
+      height: 20px;
+      animation-delay: 4s;
+    }
+
+    .circles li:nth-child(4) {
+      left: 40%;
+      width: 60px;
+      height: 60px;
+      animation-delay: 0s;
+      animation-duration: 18s;
+    }
+
+    .circles li:nth-child(5) {
+      left: 65%;
+      width: 20px;
+      height: 20px;
+      animation-delay: 0s;
+    }
+
+    .circles li:nth-child(6) {
+      left: 75%;
+      width: 110px;
+      height: 110px;
+      animation-delay: 3s;
+    }
+
+    .circles li:nth-child(7) {
+      left: 35%;
+      width: 150px;
+      height: 150px;
+      animation-delay: 7s;
+    }
+
+    .circles li:nth-child(8) {
+      left: 50%;
+      width: 25px;
+      height: 25px;
+      animation-delay: 15s;
+      animation-duration: 45s;
+    }
+
+    .circles li:nth-child(9) {
+      left: 20%;
+      width: 15px;
+      height: 15px;
+      animation-delay: 2s;
+      animation-duration: 35s;
+    }
+
+    .circles li:nth-child(10) {
+      left: 85%;
+      width: 150px;
+      height: 150px;
+      animation-delay: 0s;
+      animation-duration: 11s;
+    }
+
+    @keyframes animate {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+        border-radius: 0;
+      }
+      100% {
+        transform: translateY(-1000px) rotate(720deg);
+        opacity: 0;
+        border-radius: 50%;
+      }
+    }
+
+    .container {
+      text-align: center;
+      background: white;
+      padding: 20px 30px 25px 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 480px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .question-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .question-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      white-space: normal;
+      width: 100%;
+      min-height: 90px;
+      box-sizing: border-box;
+    }
+
+    .question {
+      font-size: 28px;
+      color: #333;
+      word-break: break-word;
+      margin: 0 auto;
+      text-align: center;
+      line-height: 1.3;
+      max-width: 100%;
+      white-space: normal;
+      user-select: none;
+    }
+
+    .question span {
+      display: inline-block;
+      font-size: 28px;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      user-select: none;
+    }
+
+    #timer {
+      font-size: 16px;
+      color: #C9B194;
+      font-weight: bold;
+      user-select: none;
+      margin-bottom: 5px;
+      text-align: center;
+    }
+
+    .question-number {
+      font-size: 22px;
+      color: #C9B194;
+      font-weight: 700;
+      user-select: none;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .answer-input {
+      width: 100%;
+      padding: 10px 15px;
+      font-size: 18px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-sizing: border-box;
+      margin-top: 0;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+      display: block;
+      text-align: center;
+    }
+
+    .next-button {
+      background-color: #C9B194;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      width: 100%;
+      max-width: 280px;
+      height: 50px;
+      user-select: none;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .next-button:hover {
+      background-color: #bca682;
+    }
+
+    .result {
+      font-size: 27px;
+      color: #C9B194;
+      margin-top: 20px;
+      word-break: break-word;
+      text-align: center;
+    }
+
+    #code-container {
+      text-align: center;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+      z-index: 10;
+      display: none;
+    }
+
+    #code-input {
+      width: 100%;
+      padding: 10px 15px;
+      font-size: 18px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-sizing: border-box;
+      max-width: 300px;
+      margin-left: auto;
+      margin-right: auto;
+      display: block;
+      text-align: center;
+    }
+
+    #code-submit {
+      background-color: #C9B194;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      width: 100%;
+      max-width: 280px;
+      height: 50px;
+      user-select: none;
+      margin: 0 auto;
+      display: block;
+    }
+
+    #code-submit:hover {
+      background-color: #bca682;
+    }
+
+    #thankyou-container {
+      text-align: center;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 500px;
+      position: relative;
+      z-index: 10;
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    #thankyou-message {
+      font-size: 28px;
+      color: #C9B194;
+      font-weight: 700;
+    }
+
+    #retry-button {
+      background-color: #C9B194;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      width: 100%;
+      max-width: 280px;
+      height: 50px;
+      user-select: none;
+      margin: 0 auto;
+      display: block;
+    }
+
+    #retry-button:hover {
+      background-color: #bca682;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        max-width: 90vw;
+        padding: 20px 20px 25px 20px;
+      }
+      .question {
+        font-size: 24px;
+      }
+      .question span {
+        font-size: 24px;
+      }
+      .question-number {
+        font-size: 18px;
+        margin-bottom: 10px;
+      }
+      .answer-input {
+        max-width: 100%;
+      }
+      .next-button, #code-submit, #retry-button {
+        max-width: 100%;
+      }
+      .question-wrapper {
+        min-height: 90px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="name-container">
+    <input type="password" class="answer-input" placeholder="ادخل كلمة المرور" id="userpassword" autocomplete="off" />
+    <input type="text" class="answer-input" placeholder="ادخل اسمك" id="username" autocomplete="name" />
+    <button class="next-button" onclick="startExam()">ابدأ</button>
+  </div>
+
+  <div class="container" id="quiz-container" style="display: none;">
+    <div id="timer"></div>
+    <div class="question-number" id="question-number"></div>
+
+    <div class="question-container">
+      <div class="question-wrapper">
+        <div class="question" id="question-box"></div>
+      </div>
+    </div>
+
+    <input type="text" class="answer-input" placeholder="اكتب إجابتك هنا" id="answer-input" autocomplete="off" />
+    <button class="next-button" id="next-button" onclick="nextQuestion()">التالي</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <div id="thankyou-container" style="display:none; flex-direction: column; align-items: center;">
+    <div id="thankyou-message">شكراً لك على إكمال الاختبار!</div>
+    <button id="retry-button" onclick="retry()">إعادة المحاولة</button>
+  </div>
+
+  <div id="code-container">
+    <input type="password" id="code-input" placeholder="ادخل الكود" autocomplete="off" />
+    <button id="code-submit" onclick="submitCode()">تأكيد</button>
+  </div>
+
+  <div class="area">
+    <ul class="circles">
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+    </ul>
+  </div>
+
+  <script>
+    const allowedPassword = '55555';
+    const accessCode = '55555';
+
+    const SUPABASE_URL = 'https://phqtadthuwnmlzcwsair.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBocXRhZHRodXdubWx6Y3dzYWlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTE1NjA4NDgsImV4cCI6MjA2NzEzNjg0OH0.arsf5I4ZGRVaaa0XwiCm9fQ5UNC4Zno4ztUlHq27Im4';
+
+   const questions = [
+  // 15 مسائل جمع وطرح - 3 أرقام × 4 طوابق
+  { parts: ['123', '245', '-134', '256'], operation: 'addsub', layout: 'vertical', answer: '490' },
+  { parts: ['456', '278', '-199', '135'], operation: 'addsub', layout: 'vertical', answer: '670' },
+  { parts: ['321', '-120', '250', '349'], operation: 'addsub', layout: 'vertical', answer: '800' },
+  { parts: ['543', '120', '-210', '342'], operation: 'addsub', layout: 'vertical', answer: '795' },
+  { parts: ['612', '134', '221', '-210'], operation: 'addsub', layout: 'vertical', answer: '757' },
+  { parts: ['725', '-215', '133', '207'], operation: 'addsub', layout: 'vertical', answer: '850' },
+  { parts: ['512', '210', '-112', '365'], operation: 'addsub', layout: 'vertical', answer: '975' },
+  { parts: ['639', '201', '-152', '214'], operation: 'addsub', layout: 'vertical', answer: '902' },
+  { parts: ['478', '329', '-190', '243'], operation: 'addsub', layout: 'vertical', answer: '860' },
+  { parts: ['321', '421', '-120', '245'], operation: 'addsub', layout: 'vertical', answer: '867' },
+  { parts: ['556', '-120', '304', '245'], operation: 'addsub', layout: 'vertical', answer: '985' },
+  { parts: ['689', '122', '-110', '214'], operation: 'addsub', layout: 'vertical', answer: '915' },
+  { parts: ['415', '320', '245', '-150'], operation: 'addsub', layout: 'vertical', answer: '830' },
+  { parts: ['512', '210', '-101', '289'], operation: 'addsub', layout: 'vertical', answer: '910' },
+  { parts: ['325', '410', '-210', '389'], operation: 'addsub', layout: 'vertical', answer: '914' },
+
+  // 5 مسائل جمع وطرح - 3 أرقام × 5 طوابق
+  { parts: ['325', '410', '-210', '389', '155'], operation: 'addsub', layout: 'vertical', answer: '1069' },
+  { parts: ['456', '-210', '245', '389', '210'], operation: 'addsub', layout: 'vertical', answer: '1090' },
+  { parts: ['612', '134', '221', '-210', '355'], operation: 'addsub', layout: 'vertical', answer: '1112' },
+  { parts: ['725', '133', '-215', '207', '156'], operation: 'addsub', layout: 'vertical', answer: '1006' },
+  { parts: ['478', '329', '-190', '243', '150'], operation: 'addsub', layout: 'vertical', answer: '1010' },
+
+  // 15 مسائل ضرب (3 أرقام × رقم واحد)
+  { parts: ['123 × 4'], operation: 'multiply', layout: 'horizontal', answer: '492' },
+  { parts: ['245 × 3'], operation: 'multiply', layout: 'horizontal', answer: '735' },
+  { parts: ['356 × 5'], operation: 'multiply', layout: 'horizontal', answer: '1780' },
+  { parts: ['478 × 6'], operation: 'multiply', layout: 'horizontal', answer: '2868' },
+  { parts: ['512 × 7'], operation: 'multiply', layout: 'horizontal', answer: '3584' },
+  { parts: ['639 × 8'], operation: 'multiply', layout: 'horizontal', answer: '5112' },
+  { parts: ['725 × 9'], operation: 'multiply', layout: 'horizontal', answer: '6525' },
+  { parts: ['842 × 2'], operation: 'multiply', layout: 'horizontal', answer: '1684' },
+  { parts: ['934 × 5'], operation: 'multiply', layout: 'horizontal', answer: '4670' },
+  { parts: ['678 × 3'], operation: 'multiply', layout: 'horizontal', answer: '2034' },
+  { parts: ['765 × 4'], operation: 'multiply', layout: 'horizontal', answer: '3060' },
+  { parts: ['812 × 6'], operation: 'multiply', layout: 'horizontal', answer: '4872' },
+  { parts: ['921 × 7'], operation: 'multiply', layout: 'horizontal', answer: '6447' },
+  { parts: ['657 × 8'], operation: 'multiply', layout: 'horizontal', answer: '5256' },
+  { parts: ['843 × 9'], operation: 'multiply', layout: 'horizontal', answer: '7587' },
+
+  // 15 مسائل ضرب (رقمين × رقمين)
+  { parts: ['12 × 34'], operation: 'multiply', layout: 'horizontal', answer: '408' },
+  { parts: ['23 × 45'], operation: 'multiply', layout: 'horizontal', answer: '1035' },
+  { parts: ['34 × 56'], operation: 'multiply', layout: 'horizontal', answer: '1904' },
+  { parts: ['45 × 67'], operation: 'multiply', layout: 'horizontal', answer: '3015' },
+  { parts: ['56 × 78'], operation: 'multiply', layout: 'horizontal', answer: '4368' },
+  { parts: ['67 × 89'], operation: 'multiply', layout: 'horizontal', answer: '5963' },
+  { parts: ['78 × 12'], operation: 'multiply', layout: 'horizontal', answer: '936' },
+  { parts: ['89 × 23'], operation: 'multiply', layout: 'horizontal', answer: '2047' },
+  { parts: ['91 × 34'], operation: 'multiply', layout: 'horizontal', answer: '3094' },
+  { parts: ['24 × 46'], operation: 'multiply', layout: 'horizontal', answer: '1104' },
+  { parts: ['35 × 57'], operation: 'multiply', layout: 'horizontal', answer: '1995' },
+  { parts: ['46 × 68'], operation: 'multiply', layout: 'horizontal', answer: '3128' },
+  { parts: ['57 × 79'], operation: 'multiply', layout: 'horizontal', answer: '4503' },
+  { parts: ['68 × 81'], operation: 'multiply', layout: 'horizontal', answer: '5508' },
+  { parts: ['79 × 92'], operation: 'multiply', layout: 'horizontal', answer: '7268' },
+];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let timer;
+    let timeLeft = 600;
+    let totalTime = 600;
+
+    function startExam() {
+      const inputPassword = document.getElementById('userpassword').value.trim();
+      const name = document.getElementById('username').value.trim();
+
+      if (inputPassword !== allowedPassword) {
+        alert('كلمة المرور غير صحيحة');
+        return;
+      }
+      if (!name) {
+        alert('يرجى إدخال اسمك');
+        return;
+      }
+
+      localStorage.setItem('name', name);
+      localStorage.setItem('access_granted', 'true');
+      localStorage.setItem('password_entered', 'true');
+      localStorage.setItem('exam_completed', 'false');
+
+      document.getElementById('name-container').style.display = 'none';
+      document.getElementById('quiz-container').style.display = 'block';
+      document.getElementById('thankyou-container').style.display = 'none';
+      document.getElementById('code-container').style.display = 'none';
+
+      currentQuestion = 0;
+      score = 0;
+      timeLeft = totalTime;
+
+      displayQuestion();
+      startTimer();
+      document.getElementById('answer-input').value = '';
+      document.getElementById('answer-input').focus();
+    }
+
+    function displayQuestion() {
+      const questionBox = document.getElementById('question-box');
+      const questionNumber = document.getElementById('question-number');
+
+      const q = questions[currentQuestion];
+      let display = '';
+      if (q.operation === 'addsub') {
+        display = q.parts.map(p => `<span>${p}</span>`).join('<br>');
+      } else if (q.operation === 'multiply') {
+        display = `<span>${q.parts.join('×')}</span>`;
+      } else if (q.operation === 'divide') {
+        display = `<span>${q.parts.join('÷')}</span>`;
+      }
+      questionBox.innerHTML = display;
+
+      questionNumber.textContent = `السؤال ${currentQuestion + 1} من ${questions.length}`;
+      document.getElementById('answer-input').value = '';
+      document.getElementById('answer-input').focus();
+    }
+
+    function nextQuestion() {
+      const input = document.getElementById('answer-input');
+      const userAnswer = input.value.trim();
+      const correctAnswer = questions[currentQuestion].answer;
+
+      if (userAnswer !== '' && userAnswer === correctAnswer) {
+        score++;
+      }
+
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+        displayQuestion();
+      } else {
+        endExam();
+      }
+    }
+
+    async function saveResult(name, score, total, time) {
+      try {
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/D11`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`
+          },
+          body: JSON.stringify([{ name, score, total, time }])
+        });
+        if (!response.ok) {
+          const errorData = await response.json();
+          console.error('Error saving result:', errorData);
+        } else {
+          console.log('Result saved to Supabase');
+        }
+      } catch (error) {
+        console.error('Error saving result:', error);
+      }
+    }
+
+    function endExam() {
+      clearInterval(timer);
+
+      localStorage.setItem('exam_completed', 'true');
+
+      document.getElementById('quiz-container').style.display = 'none';
+      document.getElementById('thankyou-container').style.display = 'flex';
+      document.getElementById('code-container').style.display = 'none';
+
+      const name = localStorage.getItem('name') || '';
+      const timeTakenSeconds = totalTime - timeLeft;
+      const minutes = Math.floor(timeTakenSeconds / 60);
+      const seconds = timeTakenSeconds % 60;
+      const timeFormatted = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+      saveResult(name, score, questions.length, timeFormatted);
+    }
+
+    function startTimer() {
+      clearInterval(timer);
+      timer = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        document.getElementById('timer').textContent = `الوقت المتبقي: ${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+        if (timeLeft <= 0) {
+          endExam();
+        }
+      }, 1000);
+    }
+
+    function retry() {
+      document.getElementById('thankyou-container').style.display = 'none';
+      document.getElementById('code-container').style.display = 'block';
+      document.getElementById('code-input').value = '';
+      document.getElementById('code-input').focus();
+    }
+
+    function submitCode() {
+      const codeInput = document.getElementById('code-input').value.trim();
+      if (codeInput === accessCode) {
+        localStorage.removeItem('access_granted');
+        localStorage.removeItem('name');
+        localStorage.removeItem('password_entered');
+        localStorage.removeItem('exam_completed');
+        document.getElementById('code-container').style.display = 'none';
+        document.getElementById('name-container').style.display = 'block';
+        document.getElementById('username').value = '';
+        document.getElementById('userpassword').value = '';
+        document.getElementById('username').focus();
+      } else {
+        alert('الكود غير صحيح');
+        document.getElementById('code-input').focus();
+      }
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        if (document.getElementById('name-container').style.display !== 'none') {
+          startExam();
+        } else if (document.getElementById('quiz-container').style.display !== 'none') {
+          nextQuestion();
+        } else if (document.getElementById('code-container').style.display !== 'none') {
+          submitCode();
+        }
+      }
+    });
+
+    window.onload = () => {
+      const accessGranted = localStorage.getItem('access_granted');
+      const passwordEntered = localStorage.getItem('password_entered');
+      const savedName = localStorage.getItem('name');
+      const examCompleted = localStorage.getItem('exam_completed');
+
+      if (examCompleted === 'true') {
+        document.getElementById('name-container').style.display = 'none';
+        document.getElementById('quiz-container').style.display = 'none';
+        document.getElementById('thankyou-container').style.display = 'flex';
+        document.getElementById('code-container').style.display = 'none';
+      } else if (accessGranted === 'true' && passwordEntered === 'true' && savedName) {
+        document.getElementById('name-container').style.display = 'none';
+        document.getElementById('quiz-container').style.display = 'block';
+        document.getElementById('thankyou-container').style.display = 'none';
+        document.getElementById('code-container').style.display = 'none';
+        currentQuestion = 0;
+        score = 0;
+        timeLeft = totalTime;
+        displayQuestion();
+        startTimer();
+      } else {
+        localStorage.removeItem('access_granted');
+        localStorage.removeItem('password_entered');
+        localStorage.removeItem('name');
+        localStorage.removeItem('exam_completed');
+        document.getElementById('name-container').style.display = 'block';
+        document.getElementById('quiz-container').style.display = 'none';
+        document.getElementById('thankyou-container').style.display = 'none';
+        document.getElementById('code-container').style.display = 'none';
+      }
+    }
+  </script>
+  <script src="https://www.drv.tw/inc/wd.js?s=gmu29oxtxliys4rcqzavaq"></script>
+</body>
+</html>
